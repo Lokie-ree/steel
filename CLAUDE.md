@@ -116,6 +116,8 @@ the reader trusts the document. Observed 2026-07-24 —
 `PLAN-course-lab-transformations-ptr` carried a stale Playwright
 executable path while `~/.claude/CLAUDE.md` had the correct one; the
 executing agent followed the plan and hit a missing-binary error.
+The convention now lives in the global `visual-verify` skill, which looks the
+path up when it runs; `~/.claude/CLAUDE.md` no longer carries it (2026-11-28).
 
 Executed plan docs stay untouched as historical record; the rule applies
 to plans authored from here on.
