@@ -11,9 +11,9 @@ source-conformance scan of the three geometry spokes.
 
 ## Steps
 
-1. **Run the script** (git preflight first, then conformance)
+1. **Run the script** from the vault root (git preflight first, then conformance). Needs `pwsh` (PowerShell 7), also on the Mac.
    ```
-   pwsh C:\Users\rplap\OneDrive\Desktop\steel\ops\drift-check.ps1
+   pwsh ./ops/drift-check.ps1
    ```
 
 2. **Read the verdict line** (pass/fail is computed dynamically — there is no fixed total)
@@ -24,7 +24,7 @@ source-conformance scan of the three geometry spokes.
    - non-zero fail count (exit 1) → real drift; go to step 3
 
 3. **For each FAIL** — find the canonical value in
-   `C:\Users\rplap\OneDrive\Desktop\steel\wiki\module-facts.md`, name which other spokes
+   `wiki/module-facts.md`, name which other spokes
    in `sync-registry.md` share it, then ask: "Fix all failing spokes now, or note for later?"
 
 ## What it covers
