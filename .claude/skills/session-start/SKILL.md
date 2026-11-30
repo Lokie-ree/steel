@@ -10,20 +10,20 @@ Orients every session from the shared hub state. Run before touching any spoke r
 
 ## Steps
 
-0. **Anchor the spoke** — if today's focus is a spoke repo, add its directory to the session workspace (`/add-dir C:/Users/rplap/OneDrive/Desktop/personal/<spoke>`) before any other command. Paths: `index.md` → Local paths. Skipping this costs a `cd` on every shell call and blinds file search to the spoke.
+0. **Anchor the spoke** — if today's focus is a spoke repo, add its directory to the session workspace (`/add-dir <spoke path>`) before any other command. The path for this machine is in `index.md` → Local paths; never type it from memory. Skipping this costs a `cd` on every shell call and blinds file search to the spoke.
 
 1. **Resolve the current sprint** — read `sprint/index.md` and open the sprint doc it lists as current. Never hardcode a sprint filename; sprints rotate and this skill outlives them.
    - **Active sprint** (no closed banner, window end date in the future): extract the priority stack, per-repo status, blockers, and suggested focus — from the doc, verbatim.
    - **Between sprints** (the doc carries a "Window closed" banner, its window end date has passed, or the index lists none): do not resurrect the dead priority stack or countdown. The briefing must say the hub is between sprints and what the closed doc says comes next.
 
 2. **Check live repo state, drift, and vault integrity**
-   - Execute: `pwsh C:\Users\rplap\OneDrive\Desktop\steel\ops\drift-check.ps1` (runs the git preflight first, then the conformance scan)
+   - Execute from the vault root: `pwsh ./ops/drift-check.ps1` (runs the git preflight first, then the conformance scan)
    - From the preflight table, note each spoke's branch / ahead / behind / dirty — this is **live** state; trust it over any hand-typed sprint status
    - Note the dynamic pass/fail counts and the verdict line
    - **The preflight is the useful half.** The conformance scan covers only the three
      dormant geometry spokes; a green verdict is a regression tripwire on frozen code and
      says nothing about course-lab. Report it in one line and do not lead with it.
-   - Execute: `pwsh C:\Users\rplap\OneDrive\Desktop\steel\ops\vault-check.ps1` — link integrity,
+   - Execute: `pwsh ./ops/vault-check.ps1` — link integrity,
      ruling-ID citations, and plan/spec paths **inside the vault itself**. A separate verdict from
      drift on purpose: drift-check covers the spokes, this covers the hub's own records. Neither
      verdict says anything about the other.
